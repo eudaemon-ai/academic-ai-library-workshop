@@ -1,8 +1,8 @@
 import type { RequestHandler } from './$types.js';
 import { createLearner, updateLearnerName } from '#lib/db/queries.js';
+import { v4 as uuidv4 } from 'uuid';
 
 export const prerender = false;
-import { v4 as uuidv4 } from 'uuid';
 
 export const POST: RequestHandler = async ({ request, cookies }) => {
 	const { name, role } = await request.json();
