@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { ExerciseMeta } from '$lib/content/types.js';
-	import { base } from '$app/paths';
+	import type { ExerciseMeta } from '#lib/content/types.js';
+	import { resolve } from '$app/paths';
 
 	let {
 		moduleId,
@@ -45,8 +45,15 @@
 			class="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
 			aria-label="Close navigation"
 		>
-			<svg viewBox="0 0 16 16" fill="currentColor" class="h-4 w-4" aria-hidden="true">
-				<path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854z"/>
+			<svg
+				viewBox="0 0 16 16"
+				fill="currentColor"
+				class="h-4 w-4"
+				aria-hidden="true"
+			>
+				<path
+					d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854z"
+				></path>
 			</svg>
 		</button>
 	</div>
@@ -54,7 +61,7 @@
 	<div class="flex-1 overflow-y-auto">
 		<!-- Module overview entry -->
 		<a
-			href="{base}/learn/{moduleId}"
+			href={resolve(`learn/${moduleId}`)}
 			onclick={onClose}
 			class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[0.8125rem] leading-snug transition-colors
 				{isOnOverview
@@ -65,8 +72,15 @@
 				class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full
 					{isOnOverview ? 'bg-jhu-blue text-white' : 'bg-gray-200 text-gray-500'}"
 			>
-				<svg viewBox="0 0 16 16" fill="currentColor" class="h-3 w-3" aria-hidden="true">
-					<path d="M1 2.5A2.5 2.5 0 0 1 3.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5H12v-2h-8a1 1 0 0 0-.717 1.7.75.75 0 1 1-1.071 1.05A2.495 2.495 0 0 1 1 11.5v-9zm3.5 11h8v-10H3.5a1 1 0 0 0-1 1v9.004z"/>
+				<svg
+					viewBox="0 0 16 16"
+					fill="currentColor"
+					class="h-3 w-3"
+					aria-hidden="true"
+				>
+					<path
+						d="M1 2.5A2.5 2.5 0 0 1 3.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5H12v-2h-8a1 1 0 0 0-.717 1.7.75.75 0 1 1-1.071 1.05A2.495 2.495 0 0 1 1 11.5v-9zm3.5 11h8v-10H3.5a1 1 0 0 0-1 1v9.004z"
+					></path>
 				</svg>
 			</span>
 			<span class="truncate">{moduleTitle}</span>
@@ -80,7 +94,7 @@
 				{@const isComplete = completedExerciseIds.includes(ex.id)}
 				{@const isCurrent = ex.id === currentExerciseId}
 				<a
-					href="{base}/learn/{moduleId}/{ex.id}"
+					href={resolve(`learn/${moduleId}/${ex.id}`)}
 					onclick={onClose}
 					class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[0.8125rem] leading-snug transition-colors
 						{isCurrent
@@ -111,12 +125,20 @@
 	<!-- Back to all modules -->
 	<div class="mt-6 border-t border-gray-200 pt-4">
 		<a
-			href="{base}/"
+			href={resolve('')}
 			onclick={onClose}
 			class="flex items-center gap-2 rounded-lg px-3 py-2 text-[0.8125rem] text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
 		>
-			<svg viewBox="0 0 16 16" fill="currentColor" class="h-3.5 w-3.5 shrink-0" aria-hidden="true">
-				<path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>
+			<svg
+				viewBox="0 0 16 16"
+				fill="currentColor"
+				class="h-3.5 w-3.5 shrink-0"
+				aria-hidden="true"
+			>
+				<path
+					fill-rule="evenodd"
+					d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"
+				></path>
 			</svg>
 			All Modules
 		</a>

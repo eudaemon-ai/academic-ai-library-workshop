@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PUBLIC_STATIC } from '$env/static/public';
+	import { PUBLIC_STATIC } from '$app/env/public';
 	const IS_STATIC = PUBLIC_STATIC === 'true';
 
 	let {

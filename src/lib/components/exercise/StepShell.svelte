@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Step } from '$lib/content/types.js';
+	import type { Step } from '#lib/content/types.js';
 	import type { Snippet } from 'svelte';
 
 	let {

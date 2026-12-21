@@ -1,4 +1,4 @@
-import type { StepKey } from '$lib/content/types.js';
+import type { StepKey } from '#lib/content/types.js';
 
 // Client-side progress cache using Svelte 5 runes.
 // Updated after each successful POST /api/progress call.

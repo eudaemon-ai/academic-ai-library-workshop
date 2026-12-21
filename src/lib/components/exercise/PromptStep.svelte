@@ -1,5 +1,5 @@
 <script lang="ts">
-	import CopyButton from '$lib/components/ui/CopyButton.svelte';
+	import CopyButton from '#lib/components/ui/CopyButton.svelte';
 	import StepCheckpoint from './StepCheckpoint.svelte';
 
 	let {

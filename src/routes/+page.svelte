@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { invalidateAll } from '$app/navigation';
-	import { base } from '$app/paths';
-	import { PUBLIC_STATIC } from '$env/static/public';
-	import ModuleCard from '$lib/components/modules/ModuleCard.svelte';
-	import LearnerIdentityModal from '$lib/components/ui/LearnerIdentityModal.svelte';
+	import { refreshAll } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { PUBLIC_STATIC } from '$app/env/public';
+	import ModuleCard from '#lib/components/modules/ModuleCard.svelte';
+	import LearnerIdentityModal from '#lib/components/ui/LearnerIdentityModal.svelte';
 	const IS_STATIC = PUBLIC_STATIC === 'true';
 
 	let { data } = $props();
@@ -34,7 +34,7 @@
 	const showModal = $derived(!data.learnerId && !IS_STATIC);
 
 	async function handleIdentified() {
-		await invalidateAll();
+		await refreshAll();
 	}
 </script>
 
@@ -84,8 +84,18 @@ Human review
 			<p class="mx-auto mt-4 max-w-md text-[0.9375rem] leading-7 text-gray-500">
 				A hands-on workshop for librarians using ChatGPT, Claude, Gemini, or Copilot.
 			</p>
-			<p class="mt-2 font-mono text-[0.6875rem] tracking-wide text-gray-400">
-				exercises run in <a href="{base}/terminal-primer" class="text-jhu-blue/50 underline underline-offset-2 hover:text-jhu-blue transition-colors">your AI tool</a> &nbsp;·&nbsp; no coding &nbsp;·&nbsp; self-paced
+
+			<p
+				class="mt-2 font-mono text-[0.6875rem] tracking-wide text-gray-400"
+			>
+				exercises run in
+
+				<a
+					href={resolve('terminal-primer')}
+					class="text-jhu-blue/50 underline underline-offset-2 hover:text-jhu-blue transition-colors"
+				>your AI tool</a>
+
+				&nbsp;·&nbsp; no coding &nbsp;·&nbsp; self-paced
 			</p>
 			<div class="mx-auto mt-6 h-px w-10 bg-jhu-gold"></div>
 		</div>

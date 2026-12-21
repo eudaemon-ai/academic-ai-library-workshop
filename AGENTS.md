@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This is a SvelteKit 2.x eLearning application for the "Library AI Workshop" — a guided program teaching non-technical academic library staff to use Codex CLI. The app has two views: a learner view (self-paced exercises) and a facilitator dashboard (cohort progress monitoring).
+This is a SvelteKit 3.x eLearning application for the "Library AI Workshop" — a guided program teaching non-technical academic library staff to use Codex CLI. The app has two views: a learner view (self-paced exercises) and a facilitator dashboard (cohort progress monitoring).
 
 **Note**: There are two AGENTS.md files in this project:
 - This file (`/AGENTS.md`) — for developers building the SvelteKit app
@@ -10,7 +10,7 @@ This is a SvelteKit 2.x eLearning application for the "Library AI Workshop" — 
 
 ## Tech Stack
 
-- **Framework**: SvelteKit 2.x + Svelte 5 (TypeScript)
+- **Framework**: SvelteKit 3.x + Svelte 5 (TypeScript)
 - **Styling**: Tailwind CSS 3.x + @tailwindcss/typography
 - **Database**: AWS DynamoDB (single table design via `@aws-sdk/lib-dynamodb`)
 - **Content**: Markdown + YAML frontmatter (gray-matter + marked)

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 </script>
 
 <svelte:head>
@@ -7,9 +7,10 @@
 </svelte:head>
 
 <div class="mx-auto max-w-3xl px-6 py-14">
-	<a href="{base}/" class="mb-10 inline-flex items-center gap-1.5 text-sm text-jhu-blue/60 transition-colors hover:text-jhu-blue">
-		← Back to workshop
-	</a>
+	<a
+		href={resolve('')}
+		class="mb-10 inline-flex items-center gap-1.5 text-sm text-jhu-blue/60 transition-colors hover:text-jhu-blue"
+	>← Back to workshop</a>
 
 	<div class="mb-12">
 		<p class="mb-3 text-xs font-medium uppercase tracking-wider text-jhu-blue/50">Before you begin</p>
@@ -67,8 +68,9 @@
 	</section>
 
 	<div class="text-center">
-		<a href="{base}/" class="inline-flex items-center gap-2 rounded-full bg-jhu-blue px-8 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-jhu-blue/90">
-			I'm ready — take me to the modules →
-		</a>
+		<a
+			href={resolve('')}
+			class="inline-flex items-center gap-2 rounded-full bg-jhu-blue px-8 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-jhu-blue/90"
+		>I'm ready — take me to the modules →</a>
 	</div>
 </div>
