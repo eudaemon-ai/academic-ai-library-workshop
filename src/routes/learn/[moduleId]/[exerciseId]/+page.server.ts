@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types.js';
-import { loadModule, loadExercise, loadAllModules, loadExerciseMeta } from '$lib/content/loader.js';
-import { getLearnerProgress } from '$lib/db/queries.js';
+import { loadModule, loadExercise, loadAllModules, loadExerciseMeta } from '#lib/content/loader.js';
+import { getLearnerProgress } from '#lib/db/queries.js';
 import { error } from '@sveltejs/kit';
 
 export const prerender = process.env.PUBLIC_STATIC === 'true';

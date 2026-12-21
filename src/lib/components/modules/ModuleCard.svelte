@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { ModuleMeta } from '$lib/content/types.js';
-	import { base } from '$app/paths';
+	import type { ModuleMeta } from '#lib/content/types.js';
+	import { resolve } from '$app/paths';
 
 	let {
 		module,
@@ -14,9 +14,9 @@
 		currentExerciseNum?: number | null;
 	} = $props();
 
-	const pct = $derived(totalSteps > 0 ? (completedSteps / totalSteps) * 100 : 0);
+	const pct = $derived(totalSteps > 0 ? completedSteps / totalSteps * 100 : 0);
 	const circumference = 2 * Math.PI * 20; // r=20
-	const dashOffset = $derived(circumference - (pct / 100) * circumference);
+	const dashOffset = $derived(circumference - pct / 100 * circumference);
 
 	// JHU-branded module colors
 	const accentColors: Record<string, string> = {
@@ -59,7 +59,7 @@
 </script>
 
 <a
-	href="{base}/learn/{module.id}"
+	href={resolve(`learn/${module.id}`)}
 	class="group flex flex-col overflow-hidden rounded-xl border-2 bg-white shadow-sm transition-all hover:shadow-md {accent}"
 >
 	<!-- Colored top accent bar -->
@@ -77,8 +77,21 @@
 
 			<!-- Progress ring -->
 			<div class="shrink-0 pt-0.5">
-				<svg width="48" height="48" viewBox="0 0 52 52" aria-hidden="true">
-					<circle cx="26" cy="26" r="20" fill="none" stroke="#e5e7eb" stroke-width="4" />
+				<svg
+					width="48"
+					height="48"
+					viewBox="0 0 52 52"
+					aria-hidden="true"
+				>
+					<circle
+						cx="26"
+						cy="26"
+						r="20"
+						fill="none"
+						stroke="#e5e7eb"
+						stroke-width="4"
+					></circle>
+
 					<circle
 						cx="26"
 						cy="26"
@@ -91,10 +104,16 @@
 						stroke-linecap="round"
 						transform="rotate(-90 26 26)"
 						style="transition: stroke-dashoffset 0.5s ease"
-					/>
-					<text x="26" y="31" text-anchor="middle" font-size="11" font-weight="600" fill={ringColor}>
-						{Math.round(pct)}%
-					</text>
+					></circle>
+
+					<text
+						x="26"
+						y="31"
+						text-anchor="middle"
+						font-size="11"
+						font-weight="600"
+						fill={ringColor}
+					>{Math.round(pct)}%</text>
 				</svg>
 			</div>
 		</div>

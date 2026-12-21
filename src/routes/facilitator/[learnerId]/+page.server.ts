@@ -1,10 +1,10 @@
 import type { PageServerLoad } from './$types.js';
 import { error } from '@sveltejs/kit';
-import { getLearner, getLearnerProgress, getLearnerNotes } from '$lib/db/queries.js';
+import { getLearner, getLearnerProgress, getLearnerNotes } from '#lib/db/queries.js';
+import { loadAllModules } from '#lib/content/loader.js';
+import { formatDate } from '#lib/utils/format.js';
 
 export const prerender = false;
-import { loadAllModules } from '$lib/content/loader.js';
-import { formatDate } from '$lib/utils/format.js';
 
 export const load: PageServerLoad = async ({ params, url }) => {
 	const token = url.searchParams.get('token');

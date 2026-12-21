@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types.js';
-import { getLearnerProgress } from '$lib/db/queries.js';
+import { getLearnerProgress } from '#lib/db/queries.js';
 
 export const prerender = process.env.PUBLIC_STATIC === 'true';
 

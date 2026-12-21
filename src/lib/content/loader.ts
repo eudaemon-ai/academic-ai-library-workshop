@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 import matter from 'gray-matter';
-import { renderMarkdown, renderMarkdownInline } from '$lib/utils/markdown.js';
+import { renderMarkdown, renderMarkdownInline } from '#lib/utils/markdown.js';
 import type { Module, ModuleMeta, Exercise, ExerciseMeta, Step } from './types.js';
 
 // Content lives at src/content/modules/ relative to the project root.

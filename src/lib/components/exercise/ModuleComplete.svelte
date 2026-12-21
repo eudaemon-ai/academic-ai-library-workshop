@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { base } from '$app/paths';
-	import type { ExerciseMeta } from '$lib/content/types.js';
+	import { resolve } from '$app/paths';
+	import type { ExerciseMeta } from '#lib/content/types.js';
 
 	let {
 		moduleTitle,
@@ -31,9 +31,7 @@
 			class="h-8 w-8"
 			style="stroke: {accentColor}"
 			aria-hidden="true"
-		>
-			<path d="M20 6 9 17l-5-5" />
-		</svg>
+		><path d="M20 6 9 17l-5-5"></path></svg>
 	</div>
 
 	<p class="mb-1 text-xs font-semibold uppercase tracking-widest" style="color: {accentColor}">
@@ -63,14 +61,14 @@
 	<!-- CTAs -->
 	<div class="flex flex-col items-center gap-3 sm:flex-row">
 		<button
-			onclick={() => goto(`${base}/learn/${moduleId}`)}
+			onclick={() => goto(resolve(`learn/${moduleId}`))}
 			class="rounded-xl px-8 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
 			style="background-color: {accentColor}"
 		>
 			View Module Summary
 		</button>
 		<a
-			href="{base}/"
+			href={resolve('')}
 			class="rounded-xl border border-gray-200 bg-white px-8 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
 		>
 			← All Modules

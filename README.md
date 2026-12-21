@@ -25,7 +25,7 @@ See `FACILITATOR.md` for the full run-of-show guide.
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 22.17+
 - An AWS account with DynamoDB access
 - A ChatGPT, Claude, Gemini, or Microsoft 365 Copilot account that participants may use for the workshop
 - File upload access and, for Module 2, web search or a longer-running research mode

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { invalidate } from '$app/navigation';
-	import PacingAlert from '$lib/components/facilitator/PacingAlert.svelte';
-	import CohortProgressTable from '$lib/components/facilitator/CohortProgressTable.svelte';
-	import ModuleHeatmap from '$lib/components/facilitator/ModuleHeatmap.svelte';
-	import TalkingPoints from '$lib/components/facilitator/TalkingPoints.svelte';
+	import PacingAlert from '#lib/components/facilitator/PacingAlert.svelte';
+	import CohortProgressTable from '#lib/components/facilitator/CohortProgressTable.svelte';
+	import ModuleHeatmap from '#lib/components/facilitator/ModuleHeatmap.svelte';
+	import TalkingPoints from '#lib/components/facilitator/TalkingPoints.svelte';
 
 	let { data } = $props();
 	let alertDismissed = $state(false);

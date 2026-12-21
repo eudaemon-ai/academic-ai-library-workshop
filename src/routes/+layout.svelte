@@ -1,8 +1,8 @@
 <script lang="ts">
 	import '../app.css';
-	import AppNav from '$lib/components/layout/AppNav.svelte';
+	import AppNav from '#lib/components/layout/AppNav.svelte';
 	import type { Snippet } from 'svelte';
-	import type { ModuleMeta } from '$lib/content/types.js';
+	import type { ModuleMeta } from '#lib/content/types.js';
 
 	let {
 		data,

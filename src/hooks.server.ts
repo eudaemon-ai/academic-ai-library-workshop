@@ -1,5 +1,5 @@
-import type { Handle } from '@sveltejs/kit';
-import { updateLastSeen } from '$lib/db/queries.js';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { updateLastSeen } from '#lib/db/queries.js';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	const learnerId = event.cookies.get('wid');

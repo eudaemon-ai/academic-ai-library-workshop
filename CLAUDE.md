@@ -2,13 +2,13 @@
 
 ## Project Overview
 
-This is a SvelteKit 2.x eLearning application for the "Library AI Workshop" — a guided program teaching research librarians to use graphical AI tools safely and critically. The app has two views: a learner view (self-paced exercises) and a facilitator dashboard (cohort progress monitoring).
+This is a SvelteKit 3.x eLearning application for the "Library AI Workshop" — a guided program teaching research librarians to use graphical AI tools safely and critically. The app has two views: a learner view (self-paced exercises) and a facilitator dashboard (cohort progress monitoring).
 
 **Note**: This file (`/CLAUDE.md`) contains developer guidance. Workshop participants use `src/content/library-context/WORKSPACE-BRIEF.md`, a tool-neutral brief they add to the AI tool used in the workshop.
 
 ## Tech Stack
 
-- **Framework**: SvelteKit 2.x + Svelte 5 (TypeScript)
+- **Framework**: SvelteKit 3.x + Svelte 5 (TypeScript)
 - **Styling**: Tailwind CSS 3.x + @tailwindcss/typography
 - **Database**: AWS DynamoDB (single table design via `@aws-sdk/lib-dynamodb`)
 - **Content**: Markdown + YAML frontmatter (gray-matter + marked)
